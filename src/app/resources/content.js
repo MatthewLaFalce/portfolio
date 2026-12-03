@@ -1,4 +1,4 @@
-import { InlineCode } from "@/once-ui/components";
+import { InlineCode, SmartLink } from "@/once-ui/components";
 
 const person = {
   firstName: "Matthew",
@@ -6,7 +6,7 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Software Engineer",
+  role: "Senior Software Engineer",
   avatar: "/images/avatar.jpg",
   location: "America/New_York", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   languages: ["English"], // optional: Leave the array empty if you don't want to display languages
@@ -16,14 +16,14 @@ const home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Software Engineer</>,
-  subline: <>I&apos;m {person.firstName}, a {person.role} at <InlineCode>WinePOS</InlineCode>, where I craft intuitive<br /> user experiences. After hours, I build my own projects.</>
+  headline: <>Senior Software Engineer</>,
+  subline: <>I&apos;m {person.firstName}, a {person.role} at <InlineCode>WinePOS</InlineCode> and founder of<br /> <InlineCode>OnTap Software Solutions</InlineCode>, specializing in API integration and cloud infrastructure.</>
 };
 
 const about = {
   label: "About",
   title: "About me",
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} from Howell, NJ`,
   icon: "lego",
   tableOfContent: {
     display: true,
@@ -37,10 +37,11 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        A passionate and results-driven Software Engineer with over six years of experience building and
-        optimizing high-performance applications. Skilled in designing scalable systems, improving
-        code efficiency, and solving complex technical challenges. Adept at collaborating across
-        teams to drive innovation and deliver impactful solutions.
+        Accomplished Senior Software Engineer specializing in API integration and cloud
+        infrastructure management. Successfully led the design of a centralized authentication
+        platform, enhancing security and user satisfaction. Proven ability to optimize ETL
+        pipelines while fostering team collaboration, driving significant improvements in
+        operational efficiency and data accuracy.
       </>
     ),
   },
@@ -49,62 +50,164 @@ const about = {
     title: "Work Experience",
     experiences: [
       {
+        company: "OnTap Software Solutions",
+        timeframe: "Jan 2025 - Present",
+        role: "Owner & Lead Software Engineer",
+        achievements: [
+          <>
+            Founded a software consulting company specializing in custom web application
+            development, API integration, and cloud infrastructure management, delivering tailored
+            solutions to clients across various industries.
+          </>,
+          <>
+            Designed and implemented a scalable web application (<strong>Ruby on Rails</strong>) for
+            a local restaurant to manage their VIP membership program, resulting in a 30% increase
+            in customer engagement and repeat business.
+          </>,
+          <>
+            Managed the deployment and maintenance of a secure server infrastructure on Hetzner
+            Cloud for a local virtual tour company,{" "}
+            <SmartLink href="https://www.fishbowlmedia.co/">Fish Bowl Media</SmartLink>, ensuring
+            high availability and optimal performance for their online services.
+          </>,
+          <>
+            Developed and marketed multiple high-performance website templates for small businesses
+            using <strong>Astro</strong> and <strong>React</strong>, enabling clients to establish a
+            professional online presence with minimal setup time and cost.
+          </>,
+        ],
+        images: [],
+      },
+      {
         company: "WinePOS by Innovative Computer Solutions",
-        timeframe: "2018 - Present",
+        timeframe: "Jan 2024 - Present",
         role: "Senior Software Engineer",
         achievements: [
           <>
-            Spearheaded the design and implementation of a centralized authentication platform
-            and data gateway, unifying access to over 800 merchant databases. This system
-            streamlines authentication, enforces security policies, and provides a single entry
-            point for managing data across all merchants.
+            Built an AI-powered troubleshooting workflow using Claude Code and a custom MCP server
+            (<strong>Go</strong>) to dynamically connect to hundreds of merchant PostgreSQL
+            databases, enabling rapid diagnosis and resolution of production issues across the
+            fleet.
           </>,
+          <>
+            Built AI purchasing and sales advisors (<strong>Go</strong>, AWS Bedrock) that turn
+            plain-language requests into purchase orders, with full Langfuse tracing of tool calls
+            and token usage.
+          </>,
+          <>
+            Created the team&apos;s internal Claude Code plugin marketplace, packaging a structured AI
+            dev lifecycle, automated PR review and release tooling used across engineering.
+          </>,
+          <>
+            Designed a serverless replacement for a legacy gift card API (
+            <strong>TypeScript, AWS Lambda, DynamoDB, CDK</strong>) that integrators switch to by
+            changing only credentials and hostname, verified by contract tests against the old
+            system. Added a wine clubs service with membership billing.
+          </>,
+          <>
+            Built data delivery pipelines (<strong>Ruby on Rails</strong>, <strong>Go</strong>) that
+            ship sales extracts to partners over SFTP with S3 archiving, backed by new reporting
+            endpoints in the merchant reporting API.
+          </>,
+          <>
+            Led the upgrade of the company&apos;s invoice processing system (Ruby on Rails) by adding
+            AI capabilities (Python) to extract and validate data from invoices, improving accuracy
+            and reducing manual review time by 40%.
+          </>,
+          <>
+            Spearheaded the design and launch of a centralized authentication platform (
+            <strong>Ruby on Rails</strong>) and data gateway (<strong>Go</strong>), unifying access
+            to 800+ merchant databases (<strong>PostgreSQL</strong>), strengthening security, and
+            streamlining data management.
+          </>,
+          <>
+            Led enterprise-wide integration with DoorDash to deliver real-time catalog and inventory
+            synchronization, adding webhooks to our <strong>Java</strong> client to push inventory
+            and pricing updates, and custom endpoints to our <strong>Go</strong> API so DoorDash
+            can retrieve the latest catalog and inventory data for our merchants.
+          </>,
+          <>
+            Directed the redesign of the company&apos;s mobile application (
+            <strong>React Native, TypeScript</strong>), modernizing the user experience and
+            significantly improving performance.
+          </>,
+          <>
+            Designed and maintained scalable infrastructure (<strong>Docker, AWS, Kamal</strong>),
+            ensuring real-time data availability for merchants operating across distributed
+            locations.
+          </>,
+          <>
+            Oversaw upgrades to the e-commerce order importing platform (
+            <strong>Ruby on Rails</strong>), enabling seamless third-party integrations, real-time
+            imports, and improved order fulfillment efficiency.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "WinePOS by Innovative Computer Solutions",
+        timeframe: "Jan 2022 - Jan 2024",
+        role: "Software Engineer",
+        achievements: [
           <>
             Reimplemented the company&apos;s ETL pipeline, reducing maintenance tasks by 50% and
             added a user-friendly interface, allowing non-technical employees to manage data
             integration through configurable mappings, scheduling, and error handling.
           </>,
           <>
-            Designed and built an app platform that automates invoice processing by parsing
-            data from PDFs, eliminating the need for merchants to manually enter invoice
-            details. The system extracts, validates, and standardizes data, improving accuracy
-            and efficiency.
+            Developed and deployed a SevenFifty integration to ingest monthly pricing data from
+            hundreds of vendors, enhancing merchants&apos; ability to navigate catalogs and streamline
+            ordering through intelligent cross-vendor price comparisons.
           </>,
           <>
-            Led a team in redesigning and implementing the company&apos;s mobile application,
-            modernizing the user experience and improving performance. Introduced a scalable
-            architecture, enhanced security, and integrated new features to streamline merchant
-            operations, resulting in increased adoption and user satisfaction.
+            Developed a robust dashboard for merchants using the Datacap payment gateway, leveraging
+            the Datacap Reporting API and local sales data to identify discrepancies and provide
+            actionable insights into customer payment behavior (card type, cash, gift card, etc.).
           </>,
-          <>
-            Integrated with third-party APIs, including Postmates, Salesforce, and Datacap, to
-            enhance platform capabilities and automate workflows. Developed robust API connectors
-            and data synchronization processes, enabling seamless communication between systems,
-            improving operational efficiency, and expanding business opportunities.
-          </>,
-          <>
-            Managed the company&apos;s remote access platform, enabling merchants to securely access
-            reporting and inventory management tools from anywhere. Designed and maintained a scalable
-            infrastructure that ensures real-time data availability, allowing business owners to run
-            their operations efficiently from home or on the go.
-          </>,
-          <>
-            Oversaw the maintenance of the company&apos;s eCommerce order importing platform, enabling
-            seamless integration with third-party eCommerce providers. This system allows order data
-            to be automatically imported into the merchant inventory system in real time, ensuring data
-            consistency, reducing manual entry, and improving order fulfillment efficiency.
-          </>
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          // {
-          //   src: "/images/projects/project-01/cover-01.jpg",
-          //   alt: "Once UI Project",
-          //   width: 16,
-          //   height: 9,
-          // },
+        images: [],
+      },
+      {
+        company: "WinePOS by Innovative Computer Solutions",
+        timeframe: "Jan 2020 - Jan 2022",
+        role: "Software Developer",
+        achievements: [
+          <>
+            Integrated with third-party APIs, including Postmates and Salesforce, to enhance
+            platform capabilities and automate workflows.
+          </>,
+          <>
+            Developed robust API connectors and data synchronization processes, enabling seamless
+            communication between multiple systems, improving operational efficiency and expanding
+            business opportunities.
+          </>,
+          <>
+            Assisted in maintaining several legacy codebases and optimizing existing features to
+            improve user satisfaction.
+          </>,
         ],
-      }
+        images: [],
+      },
+      {
+        company: "WinePOS by Innovative Computer Solutions",
+        timeframe: "Sep 2018 - Jan 2020",
+        role: "Junior Software Developer",
+        achievements: [
+          <>
+            Designed, built, and deployed a web service that automates invoice processing by parsing
+            data from PDFs into a standardized JSON data structure.
+          </>,
+          <>
+            Integrated this platform with the company&apos;s core system, enabling merchants to import
+            invoices and update their inventory.
+          </>,
+          <>
+            Redesigned the UI for the company&apos;s legacy Android application to improve the user
+            experience.
+          </>,
+        ],
+        images: [],
+      },
     ],
   },
   studies: {
@@ -113,7 +216,12 @@ const about = {
     institutions: [
       {
         name: "Monmouth University",
-        description: <>Studied software engineering.</>,
+        description: (
+          <>
+            BS in Computer Science with a Concentration in Applied Computing (2014 - 2018) — West
+            Long Branch, NJ
+          </>
+        ),
       },
     ],
   },
@@ -122,25 +230,47 @@ const about = {
     title: "Technical skills",
     skills: [
       {
-        title: "Ruby on Rails",
-        description: <>Able to build full scale enterprise applications with ease.</>,
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          // {
-          //   src: "/images/projects/project-01/cover-02.jpg",
-          //   alt: "Project image",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        title: "Programming & Frameworks",
+        description: <>Go, JavaScript/TypeScript, React, Astro, Python, Ruby on Rails, Java</>,
+        images: [],
       },
       {
-        title: "Go",
-        description: <>Building highly efficent, lightweight APIs and CLIs.</>,
+        title: "Cloud & Infrastructure",
+        description: (
+          <>
+            AWS (Lambda, DynamoDB, CDK, Bedrock), Digital Ocean, Hetzner, Docker, Chef, Kamal,
+            CI/CD, Jenkins, GitHub Actions, Capistrano
+          </>
+        ),
+        images: [],
       },
       {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI.</>,
+        title: "Databases & APIs",
+        description: <>PostgreSQL, MySQL, REST, GraphQL</>,
+        images: [],
+      },
+      {
+        title: "AI Tooling",
+        description: <>MCP servers, Claude Code, AWS Bedrock, Langfuse (LLM observability)</>,
+        images: [],
+      },
+      {
+        title: "System Design & Practices",
+        description: (
+          <>
+            Agile, Microservices, distributed systems, scalability, clean code, design patterns
+          </>
+        ),
+        images: [],
+      },
+      {
+        title: "Leadership & Collaboration",
+        description: (
+          <>
+            Technical mentorship, code reviews, architecture decisions, cross-functional teamwork
+          </>
+        ),
+        images: [],
       },
     ],
   },
